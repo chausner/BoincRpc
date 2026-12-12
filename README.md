@@ -32,6 +32,23 @@ using (RpcClient rpcClient = new RpcClient())
 
 For information on the RPC commands, see the [BOINC wiki](https://github.com/BOINC/boinc/wiki/GuiRpcProtocol).
 
+Integration tests
+-----------------
+**Use a disposable BOINC client.** The [tests](BoincRpc.Tests/Tests.cs) send real RPC requests.
+Some change the client language, overwrite local preferences, or start benchmarks.
+
+The [test project](BoincRpc.Tests/BoincRpc.Tests.csproj) targets .NET 5.
+If many tests fail during setup, check that the client is running and that
+[Tests.runsettings](BoincRpc.Tests/Tests.runsettings) matches its connection settings.
+Keep local changes to this file out of commits.
+
+For a first check, run `ExchangeVersions`. It expects BOINC 7 or later and needs no attached projects.
+Other tests depend on the client's current state.
+
+- `GetProjectStatus` expects at least one attached project.
+- `GetResults` expects at least one task.
+- `GetAppConfig` and `SetAppConfig` look for Rosetta@home using the exact project URL in `Tests.cs`.
+
 License
 -------
 LGPL 3, see [LICENSE](LICENSE)
